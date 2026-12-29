@@ -1,4 +1,4 @@
 {
-  "auto_indent_on_paste": false,
-  "auto_indent": false
+  "hard_tabs": false,
+  "tab_size": 3
 }

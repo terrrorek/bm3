@@ -20,7 +20,7 @@ void Game_Init( bool vm )
       gamevminit_t   init;
       dll_export_t   dll;
 
-      game.handle.dll = DLL_Open( "game" DLL_ARCH );
+      game.handle.dll = DLL_Open( DLL_PREFIX "game" DLL_ARCH DLL_SUFFIX );
       if( !game.handle.dll )
          Cmd_Errorf( "failed to open game dll (arch string: %s)\n", DLL_ARCH );
 

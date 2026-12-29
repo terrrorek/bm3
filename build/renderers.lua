@@ -1,7 +1,7 @@
 project "rend_gl"
    kind "SharedLib"
    language "C"
-   targetdir "../out"
+   targetdir "../out/%{cfg.buildcfg}"
 
    files {
       "../rend/gl/**.c", "../rend/gl/**.h",
@@ -41,7 +41,7 @@ project "rend_gl"
 project "rend_soft"
    kind "SharedLib"
    language "C"
-   targetdir "../out"
+   targetdir "../out/%{cfg.buildcfg}"
 
    files {
       "../rend/soft/**.c", "../rend/soft/**.h",

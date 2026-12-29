@@ -22,11 +22,13 @@ int main( int argc, char** argv )
 
    Net_Init( );
    Game_Init( false );
-   Vid_Init( );
 
    SV_Init( );
    if( !dedicated.data.integer )
+   {
+      Vid_Init( );
       CL_Init( );
+   }
 
    sv_state.running = true;
 
@@ -64,10 +66,12 @@ int main( int argc, char** argv )
    }
 
    if( !dedicated.data.integer )
+   {
       CL_Quit( );
+      Vid_Quit( );
+   }
    SV_Quit( );
 
-   Vid_Quit( );
    Game_Quit( );
    Net_Quit( );
 

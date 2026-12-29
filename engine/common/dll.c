@@ -27,7 +27,7 @@ void* DLL_Open( const char* name )
 #if defined( _WIN32 )
    return (void*) LoadLibraryA( name );
 #elif defined( __unix__ )
-   return (void*) dlopen( name, RTLD_GLOBAL | RTLD_NOW )
+   return (void*) dlopen( name, RTLD_GLOBAL | RTLD_NOW );
 #endif
 }
 

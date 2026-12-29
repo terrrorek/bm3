@@ -1,7 +1,7 @@
 project "bm"
    kind "ConsoleApp"
    language "C"
-   targetdir "../out"
+   targetdir "../out/%{cfg.buildcfg}"
 
    files {
       "../engine/**.c", "../engine/**.h",
@@ -13,6 +13,8 @@ project "bm"
       "../3rdparty/SDL3-3.2.10/include",
    }
    defines { "_CRT_SECURE_NO_WARNINGS" }
+
+   runpathdirs { "../out", "../out/${cfg.buildcfg}" }
 
    if os.host() == "windows" then
       filter { "system:windows" }
@@ -32,6 +34,10 @@ project "bm"
    links { "bmvm", "SDL3" }
    filter { "system:windows" }
       links { "ws2_32" }
+   filter {}
+
+   filter { "system:linux" }
+      linkoptions "-Wl,-rpath,\"./%{cfg.buildcfg}\" -Wl,-rpath,\".\""
    filter {}
 
    filter { "configurations:Debug" }

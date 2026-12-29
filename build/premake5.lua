@@ -3,7 +3,6 @@ workspace "idk"
    architecture "x64"
 
 require "bmvm"
-require "lcc"
 require "engine"
 require "game"
 require "renderers"

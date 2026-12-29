@@ -17,6 +17,7 @@
 #  include <sys/socket.h>
 #  include <netinet/in.h>
 #  include <fcntl.h>
+#  include <unistd.h>
 #  define WINERR  err != 0 ? errno : 0
 #  define closesocket close
 #endif
@@ -32,7 +33,11 @@ nethandle_t sockets[4] = {0};
 
 static void Net_AddrToSockaddr( netaddr_t* addr, struct sockaddr_in* sockaddr )
 {
+#ifdef _WIN32
    sockaddr->sin_addr.S_un.S_addr = addr->addr;
+#else
+   sockaddr->sin_addr.s_addr = addr->addr;
+#endif
    sockaddr->sin_port = htons( addr->port );
    sockaddr->sin_family = AF_INET;
 }
@@ -44,7 +49,11 @@ static void Net_OpenSocket( nethandle_t* han, netaddr_t addr, int type, int prot
    struct sockaddr_in   sockaddr;
 
    *han = socket( AF_INET, type, proto );
+#ifdef _WIN32
    err = WINERR;
+#else
+   err = errno;
+#endif
    if( err != 0 )
       Cmd_Errorf( "failed to open socket (%i)\n", err );
 
@@ -71,13 +80,11 @@ static void Net_CloseSocket( nethandle_t han )
 
 void Net_Init( void )
 {
-   int err;
-
 #ifdef _WIN32
+   int err;
    err = WSAStartup( MAKEWORD(2, 2), &wsadata );
    if( err != NO_ERROR )
       Cmd_Errorf( "winsock initialization error (%i)\n", err );
-#else
 #endif
 
    Net_OpenSocket( &sockets[SOCK_DATA_CLIENT], (netaddr_t){0, 0}, SOCK_DGRAM, IPPROTO_UDP );
@@ -164,7 +171,11 @@ bool Net_Recv( netsock_t sock, byte* buf, uint32_t size, netaddr_t* addr )
    else if( err == EWOULDBLOCK )
       return false;
 
+#ifdef _WIN32
    addr->addr = sockaddr.sin_addr.S_un.S_addr;
+#else
+   addr->addr = sockaddr.sin_addr.s_addr;
+#endif
    addr->port = ntohs( sockaddr.sin_port );
 
    return true;

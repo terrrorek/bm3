@@ -1,7 +1,7 @@
 project "game"
    kind "SharedLib"
    language "C"
-   targetdir "../out"
+   targetdir "../out/%{cfg.buildcfg}"
 
    filter { "architecture:x32" }
       targetname "gamex86"
